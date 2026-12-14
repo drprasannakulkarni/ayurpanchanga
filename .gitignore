@@ -1,0 +1,6 @@
+# Working files kept on the local machine only
+AyurKALender_v*.html
+AyurKALender_v*.xlsx
+build/
+node_modules/
+.vercel/

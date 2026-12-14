@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" id="metaVp">
+<title>AyurPanchanga | Live in Rhythm with Ayurveda</title>
+<meta name="description" content="AyurPanchanga is a free seasonal Panchanga and clinical planner for Ayurveda practitioners, students and teachers: Ritu, Masa, Sandhi, Dosha stages, Agni, Pushya, health days, Desha, disease patterns and formulations for 2027.">
+<meta name="keywords" content="Ayurveda, Ritucharya, Ritu, Masa, Sandhi, Dosha stages, Agni, Pushya nakshatra, Ayurveda calendar 2027, Panchanga, Desha, Pathya Apathya">
+<meta name="author" content="Prof. (Dr.) Prasanna Kulkarni">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2F5D3A" id="metaTheme">
+<link rel="canonical" href="https://ayurpanchanga.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AyurPanchanga">
+<meta property="og:title" content="AyurPanchanga | Live in Rhythm with Ayurveda">
+<meta property="og:description" content="Seasonal Panchanga and clinical planner for Ayurveda practitioners, students and teachers. An AI Initiative by Prof. (Dr.) Prasanna Kulkarni.">
+<meta property="og:url" content="https://ayurpanchanga.vercel.app/">
+<meta property="og:image" content="https://ayurpanchanga.vercel.app/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AyurPanchanga">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/v8.css">
+<link rel="stylesheet" href="css/v9.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AyurPanchanga","alternateName":"AyurPanchanga | Live in Rhythm with Ayurveda","url":"https://ayurpanchanga.vercel.app/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"en-IN","description":"Seasonal Panchanga and clinical planner for Ayurveda practitioners, students and teachers.","author":{"@type":"Person","name":"Prof. (Dr.) Prasanna Kulkarni"},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body>
+<div id="top"><button class="btn alt sm" id="menuBtn" aria-label="Open menu">&#9776;</button><button type="button" class="topbrand" id="homeBrand" aria-label="AyurPanchanga, go to Today"><img id="homeLogo" src="img/brand-wheel.png" alt="" width="38" height="38"><span class="tb-t"><b id="homeName">AyurPanchanga</b><span class="tb-tag">Live in Rhythm with Ayurveda</span><span class="tb-cred">An AI Initiative by Prof. (Dr.) Prasanna Kulkarni</span></span></button></div>
+<div id="scrim" aria-hidden="true"></div>
+<table id="pframe" role="presentation"><thead><tr><td id="pfh" class="pfh"></td></tr></thead><tbody><tr><td id="pfb">
+<div id="app">
+  <aside id="side">
+    <button type="button" class="sideclose" id="sideClose" aria-label="Close menu">&#10005; Close menu</button>
+    <div class="brand" id="brand"><img class="bmark" src="img/brand-wheel.png" alt="AyurPanchanga logo" width="52" height="52"><div class="btxt"><b class="bname">AyurPanchanga</b><span class="btag">Live in Rhythm with Ayurveda</span><span class="bcred">An AI Initiative by Prof. (Dr.) Prasanna Kulkarni</span></div></div>
+    <div class="field"><label for="selState">State / UT</label><select id="selState"></select></div>
+    <div class="field"><label for="selDist">District</label><select id="selDist"></select></div>
+    <div class="zone-note" id="zoneNote"></div>
+    <div id="wxMini"></div>
+    <div class="field inl"><label>Sanskrit</label>
+      <div class="seg" id="lipiSeg"><button data-l="dev">देवनागरी</button><button data-l="lat">English</button></div></div>
+    <button type="button" class="btn sm instbtn" id="instBtn" data-act="installNow" hidden>Install this app</button>
+    <button class="btn alt sm srchbtn" id="srchBtn" data-act="search" style="width:100%;margin-top:4px">Search <kbd>Ctrl K</kbd></button>
+    <label class="clocksw" for="clockTog"><span>&#128368; Live Ayurveda Clock</span><input type="checkbox" id="clockTog"><i class="swt"></i></label>
+    <nav id="nav"></nav>
+    <nav id="navFoot" class="side-foot"></nav>
+  </aside>
+  <main id="main"><div id="view"></div></main>
+</div>
+</td></tr></tbody><tfoot><tr><td id="pff" class="pff"></td></tr></tfoot></table>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div id="instBar" class="instbar noprint" role="dialog" aria-label="Install AyurPanchanga" hidden></div>
+<div class="toast" id="toast"></div>
+<script src="data/glossary.js"></script>
+<script src="data/panchang.js"></script>
+<script src="data/districts.js"></script>
+<script src="data/rutu_text.js"></script>
+<script src="data/rutu_core.js"></script>
+<script src="data/healthdays.js"></script>
+<script src="data/formulary.js"></script>
+<script src="data/products.js"></script>
+<script src="data/rationale.js"></script>
+<script src="data/desha.js"></script>
+<script src="data/foods_guna.js"></script>
+<script src="data/handout.js"></script>
+<script src="data/prevalence.js"></script>
+<script src="js/translit.js"></script>
+<script src="js/core.js"></script>
+<script src="js/climate.js"></script>
+<script src="js/views_h.js"></script>
+<script src="js/views_t.js"></script>
+<script src="js/views_f.js"></script>
+<script src="js/views_form.js"></script>
+<script src="js/views_c.js"></script>
+<script src="js/views_cal.js"></script>
+<script src="js/views_n.js"></script>
+<script src="js/views_x.js"></script>
+<script src="js/views_hd.js"></script>
+<script src="js/views_d.js"></script>
+<script src="js/views_s.js"></script>
+<script src="js/views_p.js"></script>
+<script src="js/views_ab.js"></script>
+<script src="js/views_pv.js"></script>
+<script src="js/views_dh.js"></script>
+<script src="js/app_a.js"></script>
+<script src="js/final.js"></script>
+<script src="js/v8a.js"></script>
+<script src="js/v8b.js"></script>
+<script src="js/v8c.js"></script>
+<script src="js/v8d.js"></script>
+<script src="js/v9.js"></script>
+<script src="js/app.js"></script>
+<script src="js/clock.js"></script>
+</body>
+</html>

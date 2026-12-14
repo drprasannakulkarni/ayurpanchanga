@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "AyurPanchanga | Live in Rhythm with Ayurveda",
+  "short_name": "AyurPanchanga",
+  "description": "Seasonal Panchanga and clinical planner for Ayurveda practitioners, students and teachers. An AI Initiative by Prof. (Dr.) Prasanna Kulkarni.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "background_color": "#1E4B3C",
+  "theme_color": "#2F5D3A",
+  "categories": ["health", "medical", "education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Today", "url": "./?go=today", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Calendar", "url": "./?go=calendar", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Formulations", "url": "./?go=formulary", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

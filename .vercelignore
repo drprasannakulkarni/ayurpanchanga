@@ -1,0 +1,5 @@
+# Old builds and review workbooks stay out of the deployment
+AyurKALender_v*.html
+AyurKALender_v*.xlsx
+build/
+README.md
