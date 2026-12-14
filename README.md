@@ -26,9 +26,40 @@ Today, Calendar, Ritu Masa and Sandhi, Dosha and Agni, Desha and Disease Pattern
 - Public and searchable: indexing allowed, description, Open Graph tags, robots.txt and sitemap.xml.
 - Clock basis now cites Ashtanga Hridaya Sutrasthana 1/8. The Pushya note no longer carries a to-be-added placeholder.
 
+## What changed in v1.1
+
+- Products removed from Today and Calendar. Products now appear only in the Formulations tab. The Ritu page keeps a shortcut button that opens Formulations.
+- Calendar markers drawn as small icons (child for Pushya, lamp for Ekadashi, full moon, new moon, health cross, eclipse, Sandhi arrows, pencil for Mine), with a Key directly under the month grid.
+- Settings has a Calendar markers card. Everything is shown by default and each marker can be switched off.
+- Small Roman numerals under each date for the tithi (plain for Shukla, italic for Krishna), which can be switched off in Settings.
+- Patient Handout header uses icon buttons only.
+- Go to date on the Calendar tab.
+- Share a day as an image that carries the app link and the credit.
+- Patient WhatsApp message for the month (Ekadashi, Pushya, Purnima, Amavasya, health days, eclipses).
+- Optional reminders for Ekadashi and Pushya in the .ics export (evening before or that morning).
+- Text size A- and A+ in the sidebar and in Settings.
+- A message with a Refresh button when a newer version of the app is available.
+
+## What changed in v1.2
+
+- Date cells carry icons only (no Sandhi, Yama, Ekadashi, Purnima or Amavasya words). The Key under the last row explains each icon and doubles as the show or hide switch, so the chip row above the month is gone and nothing is listed twice.
+- Pushya has a child-inside-a-star icon, drawn larger, with a gold tint on the date.
+- Every month has its own colour, named in the banner.
+- The banner shows the Ritu and Masa that hold most of the month, and notes a change inside it (April 2027 is Vasanta, Shishira only until 6 April). Its arrow buttons moved out; Today sits between the arrows in the month tools.
+- Opening Calendar from the sidebar or the bottom bar always shows the current month.
+- The Clinic and Scholar switch moved to the sidebar, beside the text size buttons.
+- Desha and Disease Patterns names the district and state, and says that disease patterns are for India as a whole.
+- Fixed raw markup text in the Agni Bala row.
+- Health days are named inside the date box (short form, full name on hover and in the day card).
+- Month, Year and Agenda sit on the left of the calendar tools and the three share and print icons on the right.
+- Ritu pictures keep their own 4:3 shape in every banner, so the season name painted on them is never cut.
+- The print and share icons were removed from the Today banner.
+- Date boxes: warm cream for the bright half (Shukla) and cool grey-blue for the dark half (Krishna), with a faint moon-phase picture in the corner. No nakshatra or sunrise text in the boxes (the Ayurveda clock covers sunrise and sunset). The month colour line was removed from the banner.
+- v1.5: slimmer calendar banner. Central Government (DoPT) holidays added to the calendar with a flag marker, named in the date box (Republic Day, Independence Day, Gandhi Jayanti and the festival holidays; 2026 list from O.M. dated 03.07.2025, 2027 list from O.M. dated 16.07.2026; 2028 will be added once notified). A new Govt holidays switch is in the key and in Settings. Date boxes: the small moon beside the date is removed, the Roman numeral sits on the date row, icons are at the top and names at the bottom as plain coloured text with no background. Every printout now ends with "An AI Initiative by Prof. (Dr.) Prasanna Kulkarni".
+
 ## Files
 
-- `index.html`, `css/` (style, fx, v8, v9), `js/` (views, app, `v9.js` for navigation and merged tabs), `data/`
+- `index.html`, `css/` (style, fx, v8, v9, v10), `js/` (views, app, `v9.js` for navigation and merged tabs, `icons.js` for marker icons, `v10.js` for settings, share and reminders), `data/`
 - `manifest.webmanifest`, `sw.js`, `icons/`, `img/`, `robots.txt`, `sitemap.xml`, `vercel.json`
 
 ## Deploy

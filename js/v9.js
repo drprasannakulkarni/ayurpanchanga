@@ -112,8 +112,12 @@ V.dosha=function(){
 var desha0=V.desha, prev0=V.prevalence;
 V.desha=function(){
   var m=S.dpMode==='prev'?'prev':'desha', p=split(m==='prev'?prev0():desha0());
-  return H.hdr('Desha and Disease Patterns','Habitat of the district and seasonal disease patterns',p.extra)+
-    seg('dpMode',m,[['desha','Desha (habitat)'],['prev','Disease patterns']])+p.body+V.foot();
+  var c=AC.D.current(), where=c?'<b>'+esc(c.name)+'</b> district, <b>'+esc(c.state)+'</b>':'the place chosen in the sidebar';
+  var note=m==='prev'
+    ? '<div class="card placecard"><span class="pc-i">&#9679;</span><div><b>Scope: India as a whole.</b> The disease patterns below come from national or regional sources and are not a forecast for one place. Your chosen place is '+where+', and it sets the Desha (habitat) tab.</div></div>'
+    : '<div class="card placecard"><span class="pc-i">&#9679;</span><div><b>Showing:</b> '+where+'. Change State or District in the sidebar and this page follows.</div></div>';
+  return H.hdr('Desha and Disease Patterns','Habitat of the chosen district and seasonal disease patterns',p.extra)+
+    seg('dpMode',m,[['desha','Desha (habitat)'],['prev','Disease patterns']])+note+p.body+V.foot();
 };
 
 /* ---------- Health Days and Pushya ---------- */
@@ -140,7 +144,7 @@ V.settings=function(){
   var ap='<div class="card" id="appearCard"><h3>Appearance</h3>'+
     '<div class="field inl"><label>Theme</label><div class="seg" id="themeSeg">'+[['auto','Auto'],['light','Light'],['dark','Dark']].map(function(x){ return '<button type="button" data-act="setTheme" data-v="'+x[0]+'" data-t="'+x[0]+'" class="'+(th===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</div></div>'+
     '<div class="field inl"><label>Screen layout</label><div class="seg" id="devSeg">'+[['auto','Auto'],['mobile','Phone'],['desktop','Desktop']].map(function(x){ return '<button type="button" data-act="setDevice" data-v="'+x[0]+'" data-d="'+x[0]+'" class="'+(dv===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</div></div>'+
-    '<p class="small muted" style="margin:6px 0 0">Auto follows your screen and your phone or computer theme. Phone shows the narrow single-column layout on any screen. Reading depth (Clinic or Scholar) is switched from the bar at the top of every page.</p></div>';
+    '<p class="small muted" style="margin:6px 0 0">Auto follows your screen and your phone or computer theme. Phone shows the narrow single-column layout on any screen. Reading depth (Clinic or Scholar) is switched in the sidebar, beside the text size buttons.</p></div>';
   var ins=INST.card();
   return i<0?h+ap+ins:h.slice(0,i)+ap+ins+h.slice(i);
 };
@@ -211,7 +215,7 @@ if(PR){
       return '<button type="button" data-act="bb_'+x[0]+'" class="'+(on?'on':'')+'" aria-label="'+x[1]+'"'+(on?' aria-current="page"':'')+'><span class="bi">'+x[2]+'</span><span class="bl">'+x[1]+'</span></button>';
     }).join('');
   };
-  ['today','calendar','rutu','formulary'].forEach(function(v){ HX['bb_'+v]=function(){ A.go(v); }; });
+  ['today','calendar','rutu','formulary'].forEach(function(v){ HX['bb_'+v]=function(){ if(v==='calendar'){ S.calMonth=null; S.selDate=null; } A.go(v); }; });
   HX.bb_more=function(){ A.setSide?A.setSide(true):0; };
   PR.bar();
 }
@@ -226,12 +230,12 @@ var FLOW=[
 ];
 var GUIDE=[
  {id:'today',ic:'●',t:'Today',go:'today',
-  what:'The day at a glance: date, Ritu, Masa, Paksha, Tithi and Nakshatra, a live weather check for your district, any Pushya, health day or observance, and the next seven days.',
+  what:'The day at a glance: date, Ritu, Masa, Paksha, Tithi and Nakshatra, a live weather check for your district, any Pushya, health day or observance, and the next seven days. Products are kept in the Formulations tab only.',
   how:['Read the top card for the Ritu and Desha of your district.','Tap <b>Get weather</b> to see the Ritu the weather is actually behaving like. If it differs from the calendar, tap <b>Use this as local Ritu</b>; every screen then follows it. <b>Reset to calendar</b> undoes it.','Use <b>Print</b> or <b>Share</b> on the top card to send the day’s summary.'],
   tip:'Tap the name or wheel at the top left at any time to return here.'},
  {id:'calendar',ic:'▦',t:'Calendar',go:'calendar',
-  what:'Month, Year and Agenda views for 2027 with Pushya, Ekadashi, Purnima, Amavasya, health days, eclipses and Sandhi windows marked.',
-  how:['Switch between <b>Month</b>, <b>Year</b> and <b>Agenda</b> at the top.','Use the filter chips to show or hide each kind of marker.','Tap a date to open its card with the full Panchanga for that day, formulation suggestions for its Ritu, and buttons to add a <b>Note</b>, <b>Reminder</b> or <b>Task</b> on that date.','Settings lets you choose which view opens first.'],
+  what:'Month, Year and Agenda views for 2027 with Pushya, Ekadashi, Purnima, Amavasya, health days, eclipses and Sandhi windows marked by icons, and the tithi number in Roman numerals under each date.',
+  how:['Opening Calendar always shows the current month. Use the arrows, <b>Today</b>, the Year and Month boxes or <b>Go to date</b> to move, and switch between <b>Month</b>, <b>Year</b> and <b>Agenda</b>.','Each month has its own colour in the banner. Central Government holidays are marked with a flag. The banner shows the Ritu and Masa that hold most of the month, with a note when the month crosses into the next one (April 2027 is Vasanta, with Shishira only until 6 April).','Dates carry only small icons. The <b>Key</b> under the last row explains every icon, and each item in the Key is also a switch: tap it to hide or show that marker. The same switches are in <b>Settings, Calendar markers</b>.','A small Roman numeral under the date is the tithi (plain for Shukla, italic for Krishna, I to XIV). Purnima and Amavasya show the full or new moon instead. Pushya days are rare, so they get a larger icon and a gold tint.','Tap a date to open its card with the full Panchanga and buttons to add a <b>Note</b>, <b>Reminder</b> or <b>Task</b>. The picture icon shares the selected day as an image. The speech icon shares the month&rsquo;s Ekadashi, Pushya and health days as a message for patients, with the app link so they can install it.'],
   tip:'Calendar dates are computed for Bengaluru with Lahiri ayanamsa. Confirm festival dates with your local Panchanga.'},
  {id:'rutu',ic:'❀',t:'Ritu, Masa and Sandhi',go:'rutu',
   what:'Ritucharya for each of the six Ritus, with the Masa pairing, 2027 dates, Dosha movement, Pathya, Shodhana consideration, conditions to watch and the seasonal Haritaki adjunct. The second tab holds the Sandhi windows.',
@@ -243,7 +247,7 @@ var GUIDE=[
   tip:'The quiz is a quick revision aid for students. It does not store your answers.'},
  {id:'desha',ic:'⛰',t:'Desha and Disease Patterns',go:'desha',
   what:'The habitat class of your district (Jangala, Anupa or Sadharana) from its climate, together with classical Ritu tendencies set beside Indian seasonal disease patterns.',
-  how:['On <b>Desha</b>, read the class, the climate basis and the classical descriptors for your district. Change the district from the menu to compare places.','On <b>Disease patterns</b>, view by month, by season or by Ritu, and compare what the classics expect with what is commonly seen.'],
+  how:['On <b>Desha</b>, read the class, the climate basis and the classical descriptors for your district. A line at the top names the district and state being shown. Change State or District in the sidebar to compare places.','On <b>Disease patterns</b>, view by month, by season or by Ritu, and compare what the classics expect with what is commonly seen. These patterns are for India as a whole, not for one district, and the page says so.'],
   tip:'Disease patterns are a planning aid for clinics and camps. They are not a diagnosis.'},
  {id:'health',ic:'★',t:'Health Days and Pushya',go:'health',
   what:'WHO and other health observances for 2027, and the Pushya nakshatra windows with Guru Pushya and Ravi Pushya marked for Swarna Prashana planning.',
@@ -255,7 +259,7 @@ var GUIDE=[
   tip:'Proprietary items carry a label so they are never mistaken for classical formulations.'},
  {id:'patient',ic:'✉',t:'Patient Handout',go:'patient',
   what:'A two page A4 sheet of Pathya and Apathya for the current Ritu, with the dates it applies to, regional food examples, a seasonal disease note and your clinic heading.',
-  how:['Type the patient’s name and, if needed, a short note from you.','Use <b>Print</b>, <b>PDF</b>, <b>Share</b> or <b>Copy text</b>.','Add your clinic name, qualification, registration number, address and logo once in Settings, under Practice details. They appear in every printout.'],
+  how:['Type the patient’s name and, if needed, a short note from you.','Use the icons at the top right: print, share, PDF and copy as text.','Add your clinic name, qualification, registration number, address and logo once in Settings, under Practice details. They appear in every printout.'],
   tip:'Nothing you type about a patient leaves your device.'},
  {id:'mine',ic:'✎',t:'Mine',go:'mine',
   what:'Your own notes, tasks and reminders, kept on this device.',
@@ -263,11 +267,11 @@ var GUIDE=[
   tip:'Use Backup in Settings before changing phone or browser.'},
  {id:'settings',ic:'⚙',t:'Settings',go:'settings',
   what:'Appearance (theme and screen layout), install, Masa scheme (Amanta or Purnimanta), opening screen, local Ritu override, calendar export, backup and restore, practice details and text size.',
-  how:['<b>Theme</b>: Auto, Light or Dark.','<b>Screen layout</b>: Auto follows your device. Phone forces the single column layout, Desktop forces the wide layout.','<b>Calendar export</b>: tick what you want and download one .ics file.','<b>Backup</b>: download a JSON file, and restore it on another device.'],
-  tip:'Text size has its own card if the print is too small to read comfortably.'}
+  how:['<b>Theme</b>: Auto, Light or Dark.','<b>Screen layout</b>: Auto follows your device. Phone forces the single column layout, Desktop forces the wide layout.','<b>Calendar markers</b>: switch any marker on or off. Everything is shown by default.','<b>Calendar export</b>: tick what you want and download one .ics file. You can add an alarm for every Ekadashi and Pushya, the evening before or the morning of the day.','<b>Backup</b>: download a JSON file, and restore it on another device.'],
+  tip:'A- and A+ in the menu change the text size at any time. Settings has the same control.'}
 ];
 var TOOLS=[
- ['Clinic and Scholar view','The bar at the top of every page switches between Clinic (clinical essentials with short references) and Scholar (full detail with ślokas, rationale and references). The choice is remembered.'],
+ ['Clinic and Scholar view','The Clinic and Scholar switch in the sidebar, beside the text size buttons, changes the depth. Clinic gives clinical essentials with short references. Scholar gives full detail with ślokas, rationale and references. The choice is remembered.'],
  ['Sanskrit script','The menu has a switch between Devanagari and English (Latin) for Sanskrit terms. Ślokas follow the same choice.'],
  ['Search','Tap <b>Search</b> in the menu, or press Ctrl K on a computer, to jump to any screen, date, health day, formulation or note.'],
  ['Live Ayurveda Clock','Switch it on in the menu. On a phone it sits as a small dial at the top right. Tap the dial for the full clock with the Dosha of this hour; tap it again to shrink it. The ✕ on the full clock hides it.'],

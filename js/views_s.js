@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var AC=window.AC, U=AC.U, E=AC.E, S=AC.S, V=AC.V, H=V.h, esc=H.esc;
-var PAGES=[['today','Today','🏠'],['calendar','Calendar','🗓️'],['rutu','Ritu, Masa and Sandhi','🌿'],['sandhi','Ritu Sandhi windows','🔄'],['dosha','Dosha and Agni','🔥'],['agni','Agni Bala by month','♨️'],['desha','Desha and Disease Patterns','🏞️'],['prevalence','Seasonal disease patterns','⚕️'],['health','Health Days and Pushya','🩺'],['pushya','Pushya nakshatra and Swarna Prashana','⭐'],['formulary','Formulations','⚕️'],['products','Search products by ingredient or condition','🛍️'],['patient','Patient Handout','✉️'],['mine','Mine (notes, tasks, reminders)','📝'],['settings','Settings','⚙️'],['guide','How to Use','❓'],['about','About and Data Basis','ℹ️']];
+var PAGES=[['today','Today','🏠'],['calendar','Calendar','🗓️'],['rutu','Ritu, Masa and Sandhi','🌿'],['sandhi','Ritu Sandhi windows',AC.ICO('sandhi')],['dosha','Dosha and Agni','🔥'],['agni','Agni Bala by month','♨️'],['desha','Desha and Disease Patterns','🏞️'],['prevalence','Seasonal disease patterns','⚕️'],['health','Health Days and Pushya','🩺'],['pushya','Pushya nakshatra and Swarna Prashana','⭐'],['formulary','Formulations','⚕️'],['products','Search products by ingredient or condition','🛍️'],['patient','Patient Handout','✉️'],['mine','Mine (notes, tasks, reminders)','📝'],['settings','Settings','⚙️'],['guide','How to Use','❓'],['about','About and Data Basis','ℹ️']];
 var cache=null;
 function events(){
   if(cache) return cache;
@@ -24,13 +24,13 @@ V.searchResults=function(q){
   var ev=events().filter(function(e){ return has(e.l,q)||has(U.fmt(e.d),q)||has(e.t,q); }).slice(0,10);
   grp('Dates and events',ev.map(function(e){ return it('day',e.d,e.i,esc(AC.stc(e.l)).replace(/&amp;/g,'&'),U.DOW[U.dow(e.d)]+' '+U.fmt(e.d)); }));
   var hd=E.healthDays(2027).filter(function(h){ return has(h.n,q)||has(h.c,q); }).slice(0,6);
-  grp('Health days',hd.map(function(h){ return it('day',h.date,'🩺',esc(h.n),U.fmt(h.date)+' | '+esc(h.c)); }));
+  grp('Health days',hd.map(function(h){ return it('day',h.date,AC.ICO('health'),esc(h.n),U.fmt(h.date)+' | '+esc(h.c)); }));
   var fm=AC.FORM.products.filter(function(p){ return has(p.name,q)||p.conds.some(function(c){ return has(c,q); })||(p.ing||[]).some(function(c){ return has(c,q); }); }).slice(0,8).sort(function(a,b){ return (a.name||'').toLowerCase()<(b.name||'').toLowerCase()?-1:1; });
   var kp=AC.PX?AC.PX.items.filter(function(p){ return has(p.n,q)||p.cd.some(function(c){ return has(c,q); })||p.ing.some(function(c){ return has(c[0],q); }); }).slice(0,8):[];
   grp('Proprietary products',kp.map(function(p){ return it('prd',p.k,'🛍️',esc(p.n),esc(p.f)+' | '+esc(p.cd.slice(0,3).join(', '))); }));
   grp('Formulations',fm.map(function(p){ return it('prod',p.id,H.pIcon(p),esc(p.name),esc(p.type||'')+' | '+esc(p.conds.slice(0,3).join(', '))); }));
   var mine=[];
-  AC.DB.notes.forEach(function(x){ if(has((x.title||'')+' '+(x.body||''),q)) mine.push(it('nav','notes','📝',esc(x.title||'Untitled'),'Note')); });
+  AC.DB.notes.forEach(function(x){ if(has((x.title||'')+' '+(x.body||''),q)) mine.push(it('nav','notes',AC.ICO('mine'),esc(x.title||'Untitled'),'Note')); });
   AC.DB.tasks.forEach(function(x){ if(has(x.title,q)) mine.push(it('nav','tasks',x.done?'✅':'☑️',esc(x.title),'Task')); });
   AC.DB.reminders.forEach(function(x){ if(has(x.title,q)) mine.push(it('nav','reminders','⏰',esc(x.title),'Reminder')); });
   grp('Mine',mine.slice(0,6));

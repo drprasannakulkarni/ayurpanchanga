@@ -27,7 +27,7 @@ V.mbar=function(rr,t,cal){
 V.todayHero=function(t,d,cal){
   var ds=V.deshaChip?V.deshaChip():'';
   return '<div class="hero" style="'+H.gradStyle(cal)+'">'+H.fx(cal)+H.rituImg(cal,'hero-img')+'<div><div class="sub2">'+U.DOWL[U.dow(t)]+' | '+place()+'</div><h1>Today, '+U.fmt(t)+'</h1><div class="sub2">'+sa(cal)+' '+sa('Ritu')+' | '+AC.dn(AC.MASADEV[d.masaIdx],d.masa,true)+' | '+esc(d.paksha+' '+d.tithiName)+' | '+AC.dn(AC.NAKDEV[d.nakIdx],d.nak,true)+'</div>'+(ds?'<div style="margin-top:8px">'+ds+'</div>':'')+'</div>'+
-    '<div style="text-align:right"><div class="big-em">'+H.EM[cal]+'</div><div class="row noprint" style="justify-content:flex-end;margin-top:8px">'+H.icoBtn('print','print','Print','onhero')+H.icoBtn('share','share','Share','onhero')+'</div></div></div>';
+    '<div style="text-align:right"><div class="big-em">'+H.EM[cal]+'</div></div></div>';
 };
 
 /* ---- next 7 days ---- */
@@ -37,18 +37,18 @@ function tagsFor(iso,prev){
     var l=AC.stc(e.label);
     if(e.type==='pushya') tg.push('<span class="tag p">'+H.evIcon(e)+' '+l+(e.daytime===false?' (night)':'')+'</span>');
     else if(e.type==='ekadashi'||e.type==='purnima'||e.type==='amavasya') tg.push('<span class="tag m">'+H.evIcon(e)+' '+l+'</span>');
-    else if(e.type==='health'||e.type==='obs') tg.push('<span class="tag h">'+H.evIcon(e)+' '+H.link(e.url,l)+'</span>');
+    else if(e.type==='health'||e.type==='obs'||e.type==='holiday') tg.push('<span class="tag h">'+H.evIcon(e)+' '+H.link(e.url,l)+'</span>');
     else if(e.type==='eclipse') tg.push('<span class="tag e">'+H.evIcon(e)+' '+l+'</span>');
     else if(e.type==='rutu') tg.push('<span class="tag s">🌿 '+l+'</span>');
     else if(e.type==='sankranti') tg.push('<span class="tag s">☀️ '+l+'</span>');
   });
   var sn=E.sandhiOn(iso), ya=E.yamaOn(iso);
-  if(sn&&sn.day===1) tg.push('<span class="tag s">🔄 Ritu Sandhi begins</span>');
-  else if(sn) tg.push('<span class="tag s">🔄 Sandhi day '+sn.day+'/14</span>');
-  if(ya&&ya.from===iso) tg.push('<span class="tag e">⚠️ '+AC.stc('Yamadamshtra')+' begins</span>');
+  if(sn&&sn.day===1) tg.push('<span class="tag s">'+AC.ICO('sandhi')+' Ritu Sandhi begins</span>');
+  else if(sn) tg.push('<span class="tag s">'+AC.ICO('sandhi')+' Sandhi day '+sn.day+'/14</span>');
+  if(ya&&ya.from===iso) tg.push('<span class="tag e">'+AC.ICO('yama')+' '+AC.stc('Yamadamshtra')+' begins</span>');
   if(d&&pd&&d.masaIdx!==pd.masaIdx) tg.push('<span class="tag s">📅 '+AC.stc(d.masa)+' masa begins</span>');
   var mine=0; AC.DB.notes.forEach(function(x){ if(x.date===iso) mine++; }); AC.DB.tasks.forEach(function(x){ if(x.due===iso&&!x.done) mine++; }); AC.DB.reminders.forEach(function(x){ if(x.date===iso) mine++; });
-  if(mine) tg.push('<span class="tag">📝 '+mine+' of mine</span>');
+  if(mine) tg.push('<span class="tag">'+AC.ICO('mine')+' '+mine+' of mine</span>');
   return tg;
 }
 function climateNote(x,cal){
@@ -98,9 +98,9 @@ V.today=function(){
   var s=H.banner()+V.todayHero(t,d,cal);
   s+='<div id="wxCard">'+V.wxReport()+'</div>';
   var sn=E.sandhiOn(t), ya=E.yamaOn(t);
-  if(sn) s+='<div class="card alert"><b>🔄 '+sa('Ritu')+' '+sa('Sandhi')+':</b> '+st(sn.out)+' to '+st(sn.inn)+', day '+sn.day+' of 14 ('+U.fmt(sn.from)+' to '+U.fmt(sn.to)+'). Change diet, exercise and clothing in steps, not in one go.'+src(RC.sandhi.ref)+'</div>';
-  if(ya) s+='<div class="card danger"><b>⚠️ '+sa('Yamadamshtra')+' window:</b> '+U.fmt(ya.from)+' to '+U.fmt(ya.to)+'. Match food quantity to '+H.abLabel()+' and activity; this is moderation, not fasting.'+src(RC.yamadamshtra.ref)+'</div>';
-  E.eventsOn(t).forEach(function(e){ if(['pushya','eclipse','health','obs'].indexOf(e.type)>=0) s+='<div class="card alert">'+V.evRow(e,false)+'</div>'; });
+  if(sn) s+='<div class="card alert"><b>'+AC.ICO('sandhi')+' '+sa('Ritu')+' '+sa('Sandhi')+':</b> '+st(sn.out)+' to '+st(sn.inn)+', day '+sn.day+' of 14 ('+U.fmt(sn.from)+' to '+U.fmt(sn.to)+'). Change diet, exercise and clothing in steps, not in one go.'+src(RC.sandhi.ref)+'</div>';
+  if(ya) s+='<div class="card danger"><b>'+AC.ICO('yama')+' '+sa('Yamadamshtra')+' window:</b> '+U.fmt(ya.from)+' to '+U.fmt(ya.to)+'. Match food quantity to '+H.abLabel()+' and activity; this is moderation, not fasting.'+src(RC.yamadamshtra.ref)+'</div>';
+  E.eventsOn(t).forEach(function(e){ if(['pushya','eclipse','health','obs','holiday'].indexOf(e.type)>=0) s+='<div class="card alert">'+V.evRow(e,false)+'</div>'; });
   s+='<div class="grid g2"><div class="card"><h3>Panchang</h3>'+kv([
     ['Tithi',st(d.paksha)+' '+st(d.tithiName)+' <span class="muted small">('+d.tithi+')</span>'],
     ['Nakshatra',AC.dn(AC.NAKDEV[d.nakIdx],d.nak)],
@@ -112,7 +112,6 @@ V.today=function(){
   ])+'</div></div></div>';
   s+=V.next7();
   s+=V.rutuClinical(eff)+V.classicCard(eff);
-  s+='<div class="fsec">'+V.formSection(eff,'Formulations to consider now',8)+'</div>';
   s+=(V.deshaCard?V.deshaCard(true):'')+V.zoneCard(eff);
   return s+V.foot();
 };

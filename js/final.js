@@ -37,7 +37,7 @@ PR.title=function(){
 };
 PR.footHtml=function(){
   var c=AC.D&&AC.D.current&&AC.D.current(), place=c?esc(c.name+', '+c.state):'';
-  return '<div class="pf-foot"><span>'+esc(PR.title())+(place?' | '+place:'')+'</span><span>'+SITE+'</span><span>Printed '+U.fmt(U.today())+'</span></div>';
+  return '<div class="pf-foot"><span>'+esc(PR.title())+(place?' | '+place:'')+'</span><span>'+SITE+'</span><span>Printed '+U.fmt(U.today())+'</span><div class="pf-credit">An AI Initiative by Prof. (Dr.) Prasanna Kulkarni</div></div>';
 };
 PR.fill=function(){ var h=$('pfh'), f=$('pff'); if(h) h.innerHTML=PR.headHtml(); if(f) f.innerHTML=PR.footHtml(); };
 /* ask before printing when no practice details are saved */
@@ -132,7 +132,7 @@ PR.bar=function(){
     return '<button type="button" data-act="bb_'+x[0]+'" class="'+(on?'on':'')+'" aria-label="'+x[1]+'"><span class="bi">'+x[2]+'</span><span class="bl">'+x[1]+'</span></button>';
   }).join('');
 };
-['today','calendar','mine'].forEach(function(v){ HX['bb_'+v]=function(){ A.go(v); }; });
+['today','calendar','mine'].forEach(function(v){ HX['bb_'+v]=function(){ if(v==='calendar'){ S.calMonth=null; S.selDate=null; } A.go(v); }; });
 HX.bb_menu=function(){ A.setSide(true); };
 HX.bb_clock=function(){
   var C=AC.CLK; if(!C) return;

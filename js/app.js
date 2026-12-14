@@ -4,7 +4,7 @@
 var AC=window.AC, U=AC.U, E=AC.E, S=AC.S, D=AC.D, V=AC.V, A=AC.A, $=A.$, toast=A.toast, val=A.val;
 
 var H={
-  nav:function(v){ A.go(v); },
+  nav:function(v){ if(v==='calendar'){ S.calMonth=null; S.selDate=null; } A.go(v); },
   print:function(){ if(AC.PR) AC.PR.askPrint(); else window.print(); },
   share:function(){
     var t=U.today(), d=E.day(t)||{}, er=E.effectiveRutu(t);

@@ -68,9 +68,8 @@ V.patientData2=function(){
 V.patient=function(){
   var d=V.patientData2(), r=d.r, c=S.clinic||{}, sp=d.sp, h=d.h, pn=S.ptName||'';
   var s='<div class="noprint">'+hdr('Patient Handout','Two A4 pages of seasonal Pathya and Apathya, ready to print and hand over',
-    ''+H.icoBtn('print','print','Print (2 pages)')+H.icoBtn('share','patientShare','Share')+H.icoBtn('pdf','patientPdf','Save as PDF')+'<button class="btn alt sm" data-act="patientCopy">Copy as text</button>')+'</div>';
-  s+='<div class="hdbar noprint"><button class="btn" data-act="print">\uD83D\uDDA8 Print or save as PDF</button><button class="btn alt" data-act="patientShare">\u2197 Share</button><button class="btn alt" data-act="patientPdf">\u2B07 PDF</button><button class="btn alt" data-act="patientCopy">Copy text</button></div>';
-  s+='<div class="small muted noprint hdhint">On a phone, choose Print, then Save as PDF in the print screen to keep or send the two pages.</div>';
+    ''+H.icoBtn('print','print','Print (2 pages)')+H.icoBtn('share','patientShare','Share')+H.icoBtn('pdf','patientPdf','Save as PDF')+H.icoBtn('copy','patientCopy','Copy as text'))+'</div>';
+  s+='<div class="small muted noprint hdhint">On a phone, tap the print icon, then choose Save as PDF to keep or send the two pages.</div>';
   s+=H.tabs(RC.order.map(function(x){ return [x,x]; }),r,'pRutu');
   s+='<div class="toolrow noprint"><input class="f-in" id="pt_name" placeholder="Patient name (optional, not saved)" value="'+esc(pn)+'" style="max-width:240px" data-act="ptName"><button class="btn alt sm" data-act="prSettings">'+(AC.PR.empty()?'Add practice details':'Edit practice details')+'</button></div>';
   s+='<div class="ptnbox noprint"><div class="small"><b>Notes from your physician</b> <span class="muted">(shown on the handout only if you write something here; not saved)</span></div><textarea class="f-in" id="pt_notes" maxlength="360" placeholder="Advice for this patient, for example medicines to continue, tests to repeat, date of review">'+esc(S.ptNotes||'')+'</textarea><div class="small muted" id="ptnCount">'+String(S.ptNotes||'').length+' of 360 characters</div></div>';

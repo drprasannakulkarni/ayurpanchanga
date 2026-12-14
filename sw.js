@@ -1,10 +1,11 @@
 /* AyurPanchanga | offline cache. Weather requests and product photos (other origins) are never cached here. */
-var CACHE='ayurpanchanga-v1';
+var CACHE='ayurpanchanga-v6';
 var FILES=[
 "./",
-"index.html",
+".vercelignore",
 "css/fx.css",
 "css/style.css",
+"css/v10.css",
 "css/v8.css",
 "css/v9.css",
 "data/desha.js",
@@ -14,6 +15,7 @@ var FILES=[
 "data/glossary.js",
 "data/handout.js",
 "data/healthdays.js",
+"data/holidays.js",
 "data/panchang.js",
 "data/prevalence.js",
 "data/products.js",
@@ -36,13 +38,16 @@ var FILES=[
 "img/ritu_varsha.webp",
 "img/ritu_vasanta.webp",
 "img/wheel.webp",
+"index.html",
 "js/app.js",
 "js/app_a.js",
 "js/climate.js",
 "js/clock.js",
 "js/core.js",
 "js/final.js",
+"js/icons.js",
 "js/translit.js",
+"js/v10.js",
 "js/v8a.js",
 "js/v8b.js",
 "js/v8c.js",
@@ -64,8 +69,7 @@ var FILES=[
 "js/views_pv.js",
 "js/views_s.js",
 "js/views_t.js",
-"js/views_x.js",
-"manifest.webmanifest"
+"js/views_x.js"
 ];
 self.addEventListener('install',function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); })); });
 self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k!==CACHE; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });

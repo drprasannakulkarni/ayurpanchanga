@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/fx.css">
 <link rel="stylesheet" href="css/v8.css">
 <link rel="stylesheet" href="css/v9.css">
+<link rel="stylesheet" href="css/v10.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AyurPanchanga","alternateName":"AyurPanchanga | Live in Rhythm with Ayurveda","url":"https://ayurpanchanga.vercel.app/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"en-IN","description":"Seasonal Panchanga and clinical planner for Ayurveda practitioners, students and teachers.","author":{"@type":"Person","name":"Prof. (Dr.) Prasanna Kulkarni"},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 </head>
 <body>
@@ -46,6 +47,7 @@
     <div class="field inl"><label>Sanskrit</label>
       <div class="seg" id="lipiSeg"><button data-l="dev">देवनागरी</button><button data-l="lat">English</button></div></div>
     <button type="button" class="btn sm instbtn" id="instBtn" data-act="installNow" hidden>Install this app</button>
+    <div class="fsrow" role="group" aria-label="Text size and reading depth"><span title="Text size">Text</span><button type="button" class="btn alt sm" data-act="fsDown" aria-label="Smaller text">A-</button><button type="button" class="btn alt sm" data-act="fsUp" aria-label="Larger text">A+</button><div class="modeseg" role="group" aria-label="Reading depth"><button type="button" data-act="mode" data-v="practitioner" aria-pressed="true" title="Clinic view: clinical essentials with short classical references">Clinic</button><button type="button" data-act="mode" data-v="academic" aria-pressed="false" title="Scholar view: full detail with ślokas, rationale and references">Scholar</button></div></div>
     <button class="btn alt sm srchbtn" id="srchBtn" data-act="search" style="width:100%;margin-top:4px">Search <kbd>Ctrl K</kbd></button>
     <label class="clocksw" for="clockTog"><span>&#128368; Live Ayurveda Clock</span><input type="checkbox" id="clockTog"><i class="swt"></i></label>
     <nav id="nav"></nav>
@@ -63,6 +65,7 @@
 <script src="data/rutu_text.js"></script>
 <script src="data/rutu_core.js"></script>
 <script src="data/healthdays.js"></script>
+<script src="data/holidays.js"></script>
 <script src="data/formulary.js"></script>
 <script src="data/products.js"></script>
 <script src="data/rationale.js"></script>
@@ -73,6 +76,7 @@
 <script src="js/translit.js"></script>
 <script src="js/core.js"></script>
 <script src="js/climate.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/views_h.js"></script>
 <script src="js/views_t.js"></script>
 <script src="js/views_f.js"></script>
@@ -95,6 +99,7 @@
 <script src="js/v8c.js"></script>
 <script src="js/v8d.js"></script>
 <script src="js/v9.js"></script>
+<script src="js/v10.js"></script>
 <script src="js/app.js"></script>
 <script src="js/clock.js"></script>
 </body>

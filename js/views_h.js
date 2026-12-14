@@ -30,22 +30,24 @@ H.classicBlock=function(r){
   return (sk?H.skHtml(sk.x):'')+(mean?'<p class="small" style="margin:4px 0"><b>Meaning:</b> '+st(mean.x)+'</p>':'')+H.classic(r).map(function(x){ return '<div class="ref">'+esc(x)+'</div>'; }).join('');
 };
 H.chip=function(r){ var g=H.GRAD[r]; return '<span class="rut-chip" style="background:linear-gradient(90deg,'+g[0]+','+g[1]+')">'+H.EM[r]+' '+sa(r)+'</span>'; };
-H.kv=function(rows){ return '<div class="kv">'+rows.filter(Boolean).map(function(r){ return '<b>'+esc(r[0])+'</b><div>'+r[1]+'</div>'; }).join('')+'</div>'; };
+H.kv=function(rows){ return '<div class="kv">'+rows.filter(Boolean).map(function(r){ return '<b>'+(String(r[0]).charAt(0)==='<'?r[0]:esc(r[0]))+'</b><div>'+r[1]+'</div>'; }).join('')+'</div>'; };
 /* Ritu picture (cut from the six-season artwork). Hidden quietly if the file is missing. */
 H.rituImg=function(r,cls){ return '<img class="rimg '+(cls||'')+'" src="img/ritu_'+String(r).toLowerCase()+'.webp" alt="'+esc(r)+' Ritu" loading="lazy" onerror="this.style.display=\'none\'">'; };
 H.QUAL={Vasanta:'Fresh, mild, pleasant',Grishma:'Hot, dry, strong',Varsha:'Wet, cold, cloudy',Sharad:'Clear, mild, cool',Hemanta:'Cool, dry, crisp',Shishira:'Cold, dry, heavy'};
 H.draft=function(){ return ''; };   /* review markers are kept in the data and listed in the review workbook, not shown to users */
-H.banner=function(){
-  var ac=S.mode==='academic';
-  return '<div class="mode-banner noprint"><span><b>'+(ac?'Scholar view':'Clinic view')+':</b> <span class="mb-d">'+(ac?'full detail with ślokas, rationale and references.':'clinical essentials with short classical references.')+'</span></span><button class="btn alt sm" data-act="mode" data-v="'+(ac?'practitioner':'academic')+'">Switch to '+(ac?'Clinic':'Scholar')+'</button></div>';
-};
+/* The Clinic or Scholar switch now lives in the sidebar, beside the text size buttons. */
+H.banner=function(){ return ''; };
 H.hdr=function(title,sub,extra){ return H.banner()+'<div class="hdr"><div><h1>'+title+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div><div class="row noprint">'+(extra||'')+'</div></div>'; };
 /* round icon buttons with a hover label (Print, Share, PDF) */
 var SV='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 H.ICO={
   print:SV+'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
   share:SV+'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',
-  pdf:SV+'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5"/></svg>'
+  pdf:SV+'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5"/></svg>',
+  copy:SV+'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
+  image:SV+'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg>',
+  chat:SV+'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>',
+  bell:SV+'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>'
 };
 H.icoBtn=function(kind,act,label,cls){ return '<button type="button" class="icob noprint '+(cls||'')+'" data-act="'+act+'" data-tip="'+esc(label)+'" aria-label="'+esc(label)+'">'+H.ICO[kind]+'</button>'; };
 H.place=function(){ var c=AC.D.current(); return c? esc(c.name+', '+c.state) : ''; };
@@ -71,15 +73,8 @@ H.blocks=function(bl){
   }).join('');
 };
 H.link=function(u,t){ return u? '<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+t+' <span class="ext">↗</span></a>' : t; };
-H.evIcon=function(e){
-  if(e.type==='pushya') return e.kind==='Guru'?'🌟':e.kind==='Ravi'?'☀️':'✨';
-  return {ekadashi:'🪬',purnima:'🌕',amavasya:'🌑',health:'🩺',eclipse:'🌘',obs:'🎉',sandhi:'🔄',yama:'⚠️',rutu:'🌿',sankranti:'☀️'}[e.type]||'📌';
-};
-H.moon=function(t){
-  if(t===15) return '🌕'; if(t===30) return '🌑';
-  if(t<=4) return '🌒'; if(t<=9) return '🌓'; if(t<=14) return '🌔';
-  if(t<=19) return '🌖'; if(t<=24) return '🌗'; return '🌘';
-};
+H.evIcon=function(e){ return AC.ICO(AC.evKey(e)); };
+H.moon=function(t){ return AC.moonSVG(t); };
 
 /* seasonal particles for hero banners */
 H.fx=function(r){

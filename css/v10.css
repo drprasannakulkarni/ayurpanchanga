@@ -1,0 +1,170 @@
+/* AyurPanchanga v1.1 | marker icons, tithi numerals, key under the calendar, Settings switches, notices */
+.mk{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.mk-pushya,.k-pushya{color:#2E7D32} .k-guru{color:#B8860B} .k-ravi{color:#D2691E}
+.mk-ekadashi,.k-ekadashi{color:#5E35B1} .mk-purnima,.k-purnima{color:#B08900} .mk-amavasya,.k-amavasya{color:#455A64}
+.mk-health,.k-health{color:#00838F} .mk-obs,.k-obs,.mk-sankranti{color:#AD1457}
+.mk-eclipse,.k-eclipse,.mk-yama,.k-yama{color:#C62828} .mk-sandhi,.k-sandhi,.mk-rutu{color:#B45F06}
+.mk-mine,.k-mine,.k-user{color:#283593} .mk-moon{color:#6b7a8a}
+[data-theme="dark"] .mk-pushya,[data-theme="dark"] .k-pushya{color:#81C784} [data-theme="dark"] .k-guru{color:#E6B84A} [data-theme="dark"] .k-ravi{color:#F0A070}
+[data-theme="dark"] .mk-ekadashi,[data-theme="dark"] .k-ekadashi{color:#B39DDB} [data-theme="dark"] .mk-purnima,[data-theme="dark"] .k-purnima{color:#E6C94C} [data-theme="dark"] .mk-amavasya,[data-theme="dark"] .k-amavasya{color:#B0BEC5}
+[data-theme="dark"] .mk-health,[data-theme="dark"] .k-health{color:#4DD0E1} [data-theme="dark"] .mk-obs,[data-theme="dark"] .k-obs{color:#F48FB1}
+[data-theme="dark"] .mk-eclipse,[data-theme="dark"] .k-eclipse,[data-theme="dark"] .mk-yama,[data-theme="dark"] .k-yama{color:#EF9A9A} [data-theme="dark"] .mk-sandhi,[data-theme="dark"] .k-sandhi{color:#FFB74D}
+[data-theme="dark"] .mk-mine,[data-theme="dark"] .k-mine,[data-theme="dark"] .k-user{color:#9FA8DA} [data-theme="dark"] .mk-moon{color:#B0BEC5}
+.ch .mk{width:1em;height:1em;vertical-align:-.15em;color:inherit}
+.ch.more{background:#eee;color:#555}
+.evrow .ei .mk{width:1.45em;height:1.45em} .tag .mk{width:1em;height:1em;vertical-align:-.15em;color:inherit}
+
+.dh .mk-moon,.daycard .dh .mk{color:#fff;width:1.1em;height:1.1em;vertical-align:-.18em}
+.hero .mk-moon{color:#fff}
+.c2 .d span{display:inline-flex} .c2 .d .mk-moon{width:1.1rem;height:1.1rem}
+.c2 .rn{font-size:.72rem;font-weight:700;line-height:1;color:var(--muted);margin-top:1px;letter-spacing:.02em}
+.rn{font-style:normal} .rn.kr{font-style:italic;font-weight:500;opacity:.9}
+.dotsrow{align-items:center;gap:3px}
+.dotsrow i{font-style:normal;line-height:1;display:inline-flex} .dotsrow .mk{width:.82rem;height:.82rem}
+.dotsrow .more{font-size:.6rem;color:var(--muted)}
+.callegend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.8rem;color:var(--muted);margin:10px 0 6px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}
+.callegend>b{color:var(--ink);font-size:.82rem}
+.callegend .lg{display:inline-flex;align-items:center;gap:6px;line-height:1.25}
+.callegend .lg i{font-style:normal;display:inline-flex;gap:3px}
+.callegend .lg i.rn{font-size:.78rem;font-weight:700;color:var(--ink)} .callegend .lg i.rn.kr{font-style:italic;font-weight:500}
+.linkbtn{background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.gotod{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)} .gotod input{max-width:160px}
+/* Settings: marker switches */
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.mkt{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:56px;cursor:pointer;opacity:.72;font:inherit}
+.mkt.on{opacity:1;border-color:#B5D3B5;background:var(--g-light)}
+.mki{display:inline-flex;font-size:1.45rem;min-width:1.6em;justify-content:center} .mki .rn{font-size:.95rem;font-weight:700}
+.mkn{flex:1;display:flex;flex-direction:column;line-height:1.25} .mkn b{font-size:.9rem} .mkn small{color:var(--muted);font-size:.74rem}
+.mkt .sw{width:40px;height:22px;border-radius:999px;background:#c4cbc1;position:relative;flex:none;transition:background .15s}
+.mkt .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.mkt.on .sw{background:var(--g)} .mkt.on .sw::after{left:21px}
+/* sidebar text size */
+.fsrow{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:.8rem;color:var(--muted)} .fsrow span{flex:1}
+.fsrow .btn{min-width:42px}
+/* update notice */
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:80;display:flex;gap:10px;align-items:center;background:#1E4B3C;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:min(92vw,460px);font-size:.9rem}
+.updx{background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 4px}
+body.ph .fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px} body.ph .fchips::-webkit-scrollbar{display:none} body.ph .fchips button{flex:none}
+body.ph .c2 .rn{font-size:.64rem} body.ph .callegend{font-size:.75rem;gap:5px 12px} body.ph .mkgrid{grid-template-columns:1fr}
+body.ph .gotod{width:100%} body.ph .gotod input{max-width:none;flex:1}
+@media print{ .callegend .ed{display:none} }
+body.ph .toolrow .icob{width:40px;height:40px;flex:none} body.ph .toolrow{gap:6px;flex-wrap:nowrap} body.ph .toolrow .tabs button{padding:6px 12px}
+body.ph .gotod{flex-direction:column;align-items:flex-start;text-transform:uppercase;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+
+/* ===== v1.2: icon-only cells, combined key, month colours, banner, sidebar depth switch ===== */
+.cal2{padding:8px;border-radius:20px}
+.cal2 .dotsrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:auto;min-height:1rem}
+.dotsrow .mk{width:1.05rem;height:1.05rem}
+.dotsrow i{position:relative}
+.dotsrow i u{text-decoration:none;font-size:.62rem;font-weight:700;margin-left:1px;vertical-align:.1em}
+.dotsrow i.pk .mk{width:1.7rem;height:1.7rem;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.c2.hasp{background:linear-gradient(180deg,rgba(255,213,79,.28),rgba(255,213,79,.08) 70%),var(--card);border-color:rgba(214,160,0,.55)}
+body.ph .cal2{padding:4px;border-radius:14px}
+body.ph .dotsrow{gap:2px} body.ph .dotsrow .mk{width:.86rem;height:.86rem} body.ph .dotsrow i.pk .mk{width:1.3rem;height:1.3rem}
+body.ph .c2 .d b{font-size:.98rem}
+/* banner: month colour, larger season picture, no arrows */
+.hero.calhero .hero-img{width:260px;height:168px}
+.hero .hnote{font-size:.78rem;opacity:.85;font-weight:400}
+.hero .hcol{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:.78rem;opacity:.92}
+.hero .hcol i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.9);flex:none}
+@media (max-width:720px){ .hero.calhero .hero-img{width:min(100%,290px)!important} }
+.calsel .btn{min-width:44px}
+/* key that doubles as the show or hide switches */
+.callegend{display:block;padding:12px 12px 10px}
+.callegend .kh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.kitem{display:flex;align-items:flex-start;gap:10px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;opacity:.6}
+.kitem.on{opacity:1;border-color:#B5D3B5;background:var(--g-light)}
+.kitem .ki{display:inline-flex;gap:3px;min-width:2.1rem;justify-content:center;align-items:center;padding-top:1px}
+.kitem .ki .mk{width:1.35rem;height:1.35rem} .kitem .ki i{font-style:normal;display:inline-flex}
+.kitem .ki i.rn{font-size:.9rem;font-weight:700;color:var(--ink)} .kitem .ki i.rn.kr{font-style:italic;font-weight:500}
+.kitem .kn{display:flex;flex-direction:column;line-height:1.25} .kitem .kn b{font-size:.86rem} .kitem .kn small{font-size:.74rem;color:var(--muted)}
+.kitem:not(.on) .kn b{text-decoration:line-through;text-decoration-thickness:1px}
+body.ph .kgrid{grid-template-columns:1fr}
+/* Clinic / Scholar in the sidebar */
+.fsrow{flex-wrap:wrap}
+.fsrow span{flex:1 1 auto;min-width:4.4em}
+.modeseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px;flex:none}
+.modeseg button{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:.78rem;padding:6px 10px;cursor:pointer;min-height:34px}
+.modeseg button.on{background:var(--g);color:#fff;font-weight:700}
+/* place line on the Desha page */
+.placecard{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;font-size:.9rem;border-left:4px solid var(--g)}
+.placecard .pc-i{color:var(--g);font-size:.7rem;padding-top:.45em}
+@media print{ .kitem{opacity:1} .modeseg{display:none} }
+
+/* v1.2 tweaks */
+.fsrow{flex-wrap:nowrap;gap:5px} .fsrow span{min-width:0;white-space:nowrap}
+.fsrow .btn{min-width:34px;padding-left:8px;padding-right:8px}
+.modeseg{margin-left:2px} .modeseg button{padding:5px 8px}
+.k-sandhi{opacity:.8}
+body.ph .kgrid{grid-template-columns:1fr 1fr;gap:6px}
+body.ph .kitem{padding:7px 8px;gap:7px;flex-direction:column;align-items:flex-start} body.ph .kitem .kn small{font-size:.68rem}
+body.ph .kitem .ki{justify-content:flex-start}
+body.ph .hero.calhero .hero-img{width:min(70%,220px)!important}
+body.ph .hero .hcol{font-size:.74rem}
+
+.calnav{display:inline-flex;gap:6px;align-items:center}
+body.ph .calsel .calnav{width:100%} body.ph .calsel .calnav .btn{flex:1;min-height:42px}
+
+/* ===== v1.2.1 ===== */
+/* Ritu pictures keep their own 4:3 shape so the season name painted at the top is never cut */
+.rimg.hero-img,.rimg.rb-img,.hero.calhero .hero-img{height:auto!important;aspect-ratio:4/3;object-fit:contain}
+.hero.calhero .hero-img{width:260px}
+
+/* tabs on the left, share and print icons on the right */
+.toolrow{justify-content:space-between}
+.toolrow .tico{display:flex;gap:8px;align-items:center;margin-left:auto}
+body.ph .toolrow .tico{gap:6px}
+/* health day names inside the date box */
+.hl{display:flex;align-items:center;gap:3px;font-size:.68rem;line-height:1.15;font-weight:600;border-radius:7px;padding:2px 5px;margin-top:2px;overflow:hidden;background:color-mix(in srgb,currentColor 12%,transparent);min-width:0}
+.hl span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:var(--ink);font-weight:600}
+.hl .mk{width:.85rem;height:.85rem;flex:none}
+.hl.more{color:var(--muted);font-weight:500}
+body.ph .hl{padding:1px 2px;font-size:.54rem;gap:0;border-radius:5px;margin-top:1px}
+body.ph .hl .mk{display:none} body.ph .hl span{font-size:.54rem;-webkit-line-clamp:2;text-align:left}
+body.ph .hl.more{font-size:.52rem}
+
+/* v1.2.2: bright half cream, dark half cool grey-blue, with a faint moon-phase picture in the corner */
+.c2{position:relative;overflow:hidden}
+.c2>*:not(.wm){position:relative;z-index:1}
+.c2.shu{background:linear-gradient(180deg,#fffaf0,#fff3d6);border-color:#efdca6}
+.c2.kri{background:linear-gradient(180deg,#eef1f6,#e4e9f1);border-color:#cfd7e3}
+.c2.empty{background:transparent}
+.c2 .wm{position:absolute;right:-12px;bottom:-12px;width:74px;height:74px;opacity:.14;pointer-events:none;z-index:0;display:block}
+.c2 .wm .mk{width:100%;height:100%;color:#33445a}
+.c2.hasp{background:linear-gradient(180deg,rgba(255,213,79,.34),rgba(255,213,79,.12) 70%),#fffaf0;border-color:rgba(214,160,0,.6)}
+[data-theme="dark"] .c2.shu{background:linear-gradient(180deg,#2b2819,#232013);border-color:#4a4325}
+[data-theme="dark"] .c2.kri{background:linear-gradient(180deg,#1d2430,#171d27);border-color:#2f3a4b}
+[data-theme="dark"] .c2.hasp{background:linear-gradient(180deg,rgba(255,213,79,.25),rgba(255,213,79,.06) 70%),#26231a}
+[data-theme="dark"] .c2 .wm .mk{color:#cfd8e6} [data-theme="dark"] .c2 .wm{opacity:.12}
+body.ph .c2 .wm{width:40px;height:40px;right:-8px;bottom:-8px}
+
+/* v1.5: slimmer calendar banner */
+.hero.calhero{padding:12px 20px;align-items:center;margin-bottom:10px;gap:10px}
+.hero.calhero h1{font-size:1.75rem;line-height:1.15}
+.hero.calhero .sub2{font-size:.9rem}
+.hero.calhero .hero-img,.rimg.hero-img.calimg{width:176px}
+.hero.calhero .hero-img{width:176px;border-width:2px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+body.ph .hero.calhero{padding:12px 14px}
+body.ph .hero.calhero h1{font-size:1.4rem}
+body.ph .hero.calhero .hero-img{width:min(56%,170px)!important}
+/* v1.5: date box. Icons at the top, words at the bottom, no label background, no small moon */
+.cal2 .c2{display:flex;flex-direction:column}
+.c2 .d{align-items:baseline;gap:4px}
+.c2 .d .rn{margin:0;font-size:.74rem}
+.cal2 .dotsrow{margin-top:3px}
+.c2 .hlwrap{margin-top:auto;padding-top:3px;min-width:0}
+.hl{background:none!important;padding:0;border-radius:0;margin-top:1px;display:block}
+.hl span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:700;font-size:.7rem;line-height:1.15}
+.hl.k-health span{color:#0A5C66} .hl.k-obs span{color:#8A1250} .hl.k-holiday span{color:#A11A2E}
+.hl.more,.hl.more span{color:#4a5568;font-weight:600}
+.k-holiday{color:#B3202F} .mk-holiday{color:#B3202F}
+[data-theme="dark"] .hl.k-health span{color:#7EE3EE} [data-theme="dark"] .hl.k-obs span{color:#F8A8C8} [data-theme="dark"] .hl.k-holiday span{color:#FFA3AE}
+[data-theme="dark"] .k-holiday,[data-theme="dark"] .mk-holiday{color:#FF8A96}
+[data-theme="dark"] .hl.more,[data-theme="dark"] .hl.more span{color:#b8c2cf}
+body.ph .hl{padding:0;font-size:.54rem} body.ph .hl span{font-size:.55rem;-webkit-line-clamp:3;font-weight:700}
+body.ph .c2 .d .rn{font-size:.58rem}
+/* printed credit under every printout */
+.pf-foot{flex-wrap:wrap}
+.pf-credit{flex-basis:100%;text-align:center;font-style:italic;font-size:8.4pt;color:#2F5D3A;padding-top:2px}
+body.ph .c2 .d{gap:1px} body.ph .c2 .d b{font-size:.92rem} body.ph .c2 .d .rn{font-size:.54rem;letter-spacing:0}

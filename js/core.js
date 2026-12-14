@@ -56,7 +56,7 @@ var KEY='ayurpanchanga2027.v1', mem=null;
 var S = AC.S = { state:'Karnataka', district:'', mode:'practitioner', lipi:'dev', theme:'auto', device:'auto', scheme:'A', override:null, view:'calendar', startView:'calendar', calStart:'month', calMonth:null, selDate:null, notif:false };
 AC.DB = { notes:[], tasks:[], reminders:[], checks:{}, fired:{} };
 AC.save = function(){
-  var o = { S:{state:S.state,district:S.district,mode:S.mode,lipi:S.lipi,theme:S.theme,device:S.device,scheme:S.scheme,override:S.override,notif:S.notif,clinic:S.clinic,practice:S.practice,fs:S.fs,calStart:S.calStart,startView:S.startView,prakriti:S.prakriti,calOff:S.calOff}, DB:AC.DB };
+  var o = { S:{state:S.state,district:S.district,mode:S.mode,lipi:S.lipi,theme:S.theme,device:S.device,scheme:S.scheme,override:S.override,notif:S.notif,clinic:S.clinic,practice:S.practice,fs:S.fs,calStart:S.calStart,startView:S.startView,prakriti:S.prakriti,calOff:S.calOff,icsAlarm:S.icsAlarm}, DB:AC.DB };
   try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){ mem = JSON.stringify(o); }
 };
 AC.load = function(){
@@ -193,6 +193,11 @@ E.build = function(){
       if(!E.inRange(h.date)) return;
       add(h.date,{type:'health',url:h.u,label:h.n,sub:h.n+(h.to?' ('+U.fmtShort(h.date)+' to '+U.fmtShort(h.to)+')':'')+' | '+h.s,cls:'health',who:h.who,cat:h.c});
     });
+  });
+  /* national (central government) holidays */
+  (AC.HOLIDAYS||[]).forEach(function(h){
+    if(!E.inRange(h.d)) return;
+    add(h.d,{type:'holiday',url:AC.HOLIDAY_SRC,label:h.n,short:h.s,sub:h.n+(h.m?' (date follows moon sighting and may change by a day)':'')+' | Central Government holiday (DoPT)',cls:'holiday'});
   });
   /* rutu starts + sandhi + yamadamshtra */
   E.bounds().forEach(function(b,i){ if(i>0) add(b.start,{type:'rutu',label:b.rutu+' begins',sub:b.rutu+' Ritu begins ('+(S.scheme==='A'?'Amanta':'Purnimanta')+' masa scheme)',cls:'sandhi',rutu:b.rutu}); });
