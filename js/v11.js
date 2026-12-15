@@ -28,7 +28,7 @@ P.search=function(q){
 var card0=P.card;
 P.card=function(p,r,cid){
   if(p.t!=='r') return card0(p,r,cid);
-  return '<div class="card prod pcard" data-act="refOpen" data-v="'+esc(p.id)+'"><div class="pimg noimg"><span class="pfb">'+(H.pIcon?H.pIcon(p):'🌿')+'</span></div>'+
+  return '<div class="card prod pcard" data-act="refOpen" data-v="'+esc(p.id)+'">'+
     '<div class="pbody"><span class="kbadge cl">Classical reference</span><b>'+esc(p.name)+'</b><div class="small muted">'+esc(p.type)+(p.ref?' | '+esc(p.ref):'')+'</div>'+
     '<div class="small">'+esc(p.conds.slice(0,3).join(', '))+'</div></div></div>';
 };
@@ -40,7 +40,6 @@ V.refModal=function(id){
   if(p.conds.length) s+='<h4>Indicated conditions</h4><div>'+chips(p.conds,'pxCond')+'</div>';
   if(p.src) s+='<h4>Indications as written in the source</h4><p class="small">'+esc(p.src)+'</p>';
   if(p.ing.length) s+='<h4>Ingredients ('+p.ing.length+')</h4><div>'+chips(p.ing,'pxIng')+'</div>';
-  s+='<div class="small muted" style="margin-top:10px">Reference data compiled from classical sources (record '+esc(p.id)+'). Dose and anupana are not shown here; consult the source text and a qualified Ayurvedic physician before use.</div>';
   return s;
 };
 X.refOpen=function(v){ A.openModal(V.refModal(v)); };

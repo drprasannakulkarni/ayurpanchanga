@@ -14,9 +14,7 @@ P.low=function(s){ return String(s==null?'':s).toLowerCase(); };
 P.nm=function(p){ return p.t==='k'? p.n : p.name; };
 
 /* picture block: the photo, with an emoji fallback when it is missing or fails to load (offline) */
-P.pic=function(url,alt,fb,w,cls,url2){
-  return '<div class="pimg '+(cls||'')+(url?'':' noimg')+'">'+(url?'<img class="prdimg" loading="lazy" decoding="async" alt="'+esc(alt)+'" src="'+esc(P.img(url,w))+'"'+(url2?' data-alt="'+esc(P.img(url2,w))+'"':'')+'>':'')+'<span class="pfb">'+fb+'</span></div>';
-};
+P.pic=function(){ return ''; };  /* v1.6: product photos removed; cards and modals are text only */
 /* a picture that fails to load falls back to the emoji; error events do not bubble, so listen in the capture phase */
 document.addEventListener('error',function(ev){ var t=ev.target; if(t&&t.classList&&t.classList.contains('prdimg')){ if(t.dataset.alt&&!t.dataset.tried){ t.dataset.tried='1'; t.src=t.dataset.alt; return; } var b=t.parentNode; if(b) b.classList.add('noimg'); } },true);
 

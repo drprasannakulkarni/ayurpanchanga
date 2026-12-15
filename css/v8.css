@@ -38,3 +38,9 @@
 @media (max-width:380px){.mhead{grid-template-columns:minmax(96px,34%) 1fr;gap:8px}}
 .mtop{flex-wrap:nowrap!important;gap:8px}.mtop .grow{min-width:0}.mtop .btn{flex:none}
 .fsub{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--g-dark);margin:8px 2px 2px}
+
+/* v1.6: no product photos */
+.pcard .pbody{padding:12px 14px 14px}
+.pfcard{padding:10px 0 !important}
+.mhead{display:block}
+.mhead .mtxt{margin-top:2px}

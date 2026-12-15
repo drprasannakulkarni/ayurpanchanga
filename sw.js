@@ -1,5 +1,5 @@
 /* AyurPanchanga | offline cache. Weather requests and product photos (other origins) are never cached here. */
-var CACHE='ayurpanchanga-v7';
+var CACHE='ayurpanchanga-v8';
 var FILES=[
 "./",
 ".vercelignore",
