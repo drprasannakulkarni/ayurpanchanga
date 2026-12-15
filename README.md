@@ -16,6 +16,7 @@ Today, Calendar, Ritu Masa and Sandhi, Dosha and Agni, Desha and Disease Pattern
 - Name AyurPanchanga, with the Six Seasons wheel as the logo and app icon. The Kerala Ayurveda logo and name were removed from the interface. Proprietary products keep their label, photos and product page links.
 - Top left brand block 25% larger, with the line An AI Initiative by Prof. (Dr.) Prasanna Kulkarni. The old version line was replaced by the same credit in About and in every page footer.
 - Products and Formulary merged into Formulations (By Ritu and concern, Search products).
+- v1.6: 786 cleaned classical formulations (ingredients and conditions) added to Formulations, searchable by ingredient and condition. Source: Ayurveda_Medicine_Database_CLASSICAL_v2 (15/12/2026). Dose and anupana are withheld until physician review.
 - Sandhi, Yamadamshtra, Viparyaya and Ritu Haritaki moved into Ritu, Masa and Sandhi (second tab), with a next Sandhi strip on the first tab.
 - Agni merged with Dosha stages as Dosha and Agni: one Ritu selector, a summary strip, and two views.
 - Desha merged with Disease Prevalence as Desha and Disease Patterns.

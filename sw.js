@@ -1,5 +1,5 @@
 /* AyurPanchanga | offline cache. Weather requests and product photos (other origins) are never cached here. */
-var CACHE='ayurpanchanga-v6';
+var CACHE='ayurpanchanga-v7';
 var FILES=[
 "./",
 ".vercelignore",
@@ -19,6 +19,7 @@ var FILES=[
 "data/panchang.js",
 "data/prevalence.js",
 "data/products.js",
+"data/classical_ref.js",
 "data/rationale.js",
 "data/rutu_core.js",
 "data/rutu_text.js",
@@ -48,6 +49,7 @@ var FILES=[
 "js/icons.js",
 "js/translit.js",
 "js/v10.js",
+"js/v11.js",
 "js/v8a.js",
 "js/v8b.js",
 "js/v8c.js",
